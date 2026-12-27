@@ -1,0 +1,888 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ORVANTA — The Digital Creative Universe</title>
+
+  <meta name="description" content="ORVANTA is an independent digital creative universe showcasing professional short-form video editing, long-form productions and digital creative work.">
+
+  <meta name="theme-color" content="#080B12">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- ORVANTA FIX: fonts ab page ko block nahi karte (net slow/block ho to bhi website khulti hai) -->
+  <style>
+    /* pure-CSS failsafe: JS ya fonts atak bhi jayein to loader 4 second baad khud hat jata hai */
+    @keyframes orvantaLoaderAutoHide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+    #siteLoader { animation: orvantaLoaderAutoHide .6s ease 4s forwards; }
+  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
+
+  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="hero-monitor.css">
+</head>
+
+<body>
+
+  <div class="site-loader" id="siteLoader">
+    <div class="loader-brand">ORVANTA<span>.</span></div>
+    <div class="loader-line"></div>
+  </div>
+
+  <div class="ambient-background">
+    <div class="ambient-orb orb-one"></div>
+    <div class="ambient-orb orb-two"></div>
+    <div class="ambient-orb orb-three"></div>
+  </div>
+
+  <header class="main-header">
+
+    <a href="index.html" class="brand">
+      <img
+  src="orvanta-logo.png"
+  alt="ORVANTA Logo"
+  class="brand-symbol"
+  data-brand-logo
+>
+      <span class="brand-name">ORVANTA<span>.</span></span>
+    </a>
+
+    
+<nav class="main-navigation" id="mainNavigation">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#portfolio">Video Editing</a>
+  <a href="#graphic-design">Graphic Designing</a>
+  <a href="#website-development">Web Development</a>
+  <a href="#3d-animated-websites">3D Websites</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+
+    <div class="header-actions">
+      <a href="#contact" class="header-contact">
+        Let's Connect <span>↗</span>
+      </a>
+      <div class="gd-view-control" id="gdViewControl">
+  <button
+    type="button"
+    class="gd-view-toggle"
+    id="gdViewToggle"
+    aria-label="Graphic design layout options"
+    aria-expanded="false"
+    aria-controls="gdViewMenu"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+      <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+    </svg>
+  </button>
+
+  <div class="gd-view-menu" id="gdViewMenu" hidden>
+    <button type="button" data-gd-view="landscape">
+      <span>▰</span> Landscape
+    </button>
+
+    <div class="gd-view-menu-group">
+      <span class="gd-view-menu-label">Grid View</span>
+      <div class="gd-grid-options">
+        <button type="button" data-gd-view="grid-2">2 Columns</button>
+        <button type="button" data-gd-view="grid-3">3 Columns</button>
+      </div>
+    </div>
+
+    <button type="button" data-gd-view="list">
+      <span>☷</span> List View
+    </button>
+  </div>
+</div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+  </header>
+
+  <!-- ORVANTA — ANIMATED BRAND MARQUEE -->
+  <section class="orvanta-marquee" aria-label="ORVANTA creative services and experience">
+    <div class="orvanta-marquee-track">
+
+      <div class="orvanta-marquee-group">
+        <span>Creative Excellence • Beyond Limits</span>
+        <span>Professional Video Editing</span>
+        <span>5 Years of Video Editing Experience</span>
+        <span>Premium Graphic Design</span>
+        <span>10 Years of Graphic Design Experience</span>
+        <span>Modern Website Development</span>
+        <span>7 Years of Web Development Experience</span>
+        <span>Creative Digital Solutions</span>
+        <span>Turning Ideas Into Reality</span>
+        <span>Design • Motion • Development</span>
+        <span>Built With Creativity &amp; Precision</span>
+      </div>
+
+      <div class="orvanta-marquee-group" aria-hidden="true">
+        <span>Creative Excellence • Beyond Limits</span>
+        <span>Professional Video Editing</span>
+        <span>5 Years of Video Editing Experience</span>
+        <span>Premium Graphic Design</span>
+        <span>10 Years of Graphic Design Experience</span>
+        <span>Modern Website Development</span>
+        <span>7 Years of Web Development Experience</span>
+        <span>Creative Digital Solutions</span>
+        <span>Turning Ideas Into Reality</span>
+        <span>Design • Motion • Development</span>
+        <span>Built With Creativity &amp; Precision</span>
+      </div>
+
+    </div>
+  </section>
+  <!-- END ORVANTA BRAND MARQUEE -->
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero-section" id="home">
+      <div class="hero-background-image" aria-hidden="true">
+  <img
+    alt=""
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  >
+</div>
+<!-- ORVANTA — IMAGE + 3D HERO SEQUENCE -->
+<div class="hero-scene-stage" id="heroSceneStage">
+
+  <!-- 01 — VIDEO EDITING IMAGE -->
+  <div class="hero-scene-layer is-active" data-scene="0">
+    <img class="hero-scene-desktop" alt="" loading="eager">
+    <img class="hero-scene-mobile" alt="" loading="eager">
+
+    <div class="hero-scene-copy">
+      <span class="hero-copy-kicker">01 / VIDEO EDITING</span>
+      <h1>Stories in <span>Motion.</span></h1>
+      <p>Transforming raw footage into powerful visual experiences.</p>
+    </div>
+  </div>
+
+  <!-- 01 — VIDEO EDITING 3D SCENE -->
+  <div class="hero-3d-layer" data-3d-scene="0">
+    <div class="hero-3d-art hm-art" data-hm-mode="video"></div>
+
+    <div class="hero-scene-copy">
+      <span class="hero-copy-kicker">01 / THE ART OF MOTION</span>
+      <h1>Every Frame <span>Matters.</span></h1>
+      <p>Where rhythm, precision and storytelling become one.</p>
+    </div>
+  </div>
+
+  <!-- 02 — GRAPHIC DESIGN IMAGE -->
+  <div class="hero-scene-layer" data-scene="1">
+    <img class="hero-scene-desktop" alt="" loading="lazy">
+    <img class="hero-scene-mobile" alt="" loading="lazy">
+
+    <div class="hero-scene-copy">
+      <span class="hero-copy-kicker">02 / GRAPHIC DESIGN</span>
+      <h1>Ideas Made <span>Visible.</span></h1>
+      <p>Building bold identities through color, form and imagination.</p>
+    </div>
+  </div>
+
+  <!-- 02 — GRAPHIC DESIGN 3D SCENE -->
+  <div class="hero-3d-layer" data-3d-scene="1">
+    <div class="hero-3d-art hm-art" data-hm-mode="design"></div>
+
+    <div class="hero-scene-copy">
+      <span class="hero-copy-kicker">02 / THE POWER OF DESIGN</span>
+      <h1>Shape Your <span>Vision.</span></h1>
+      <p>Creating visual worlds that make ideas unforgettable.</p>
+    </div>
+  </div>
+
+  <!-- 03 — WEBSITE DEVELOPMENT IMAGE -->
+  <div class="hero-scene-layer" data-scene="2">
+    <img class="hero-scene-desktop" alt="" loading="lazy">
+    <img class="hero-scene-mobile" alt="" loading="lazy">
+
+    <div class="hero-scene-copy">
+      <span class="hero-copy-kicker">03 / WEBSITE DEVELOPMENT</span>
+      <h1>Beyond the <span>Screen.</span></h1>
+      <p>Crafting modern digital experiences built to inspire.</p>
+    </div>
+  </div>
+
+  <!-- 03 — WEBSITE DEVELOPMENT 3D SCENE -->
+  <div class="hero-3d-layer" data-3d-scene="2">
+    <div class="hero-3d-art hm-art" data-hm-mode="web"></div>
+
+    <div class="hero-scene-copy">
+      <span class="hero-copy-kicker">03 / THE DIGITAL FRONTIER</span>
+      <h1>Build the <span>Future.</span></h1>
+      <p>Turning ambitious concepts into living digital experiences.</p>
+    </div>
+  </div>
+
+  <!-- 04 — FUTURE AI IMAGE -->
+  <div class="hero-scene-layer" data-scene="3">
+    <img class="hero-scene-desktop" alt="" loading="lazy">
+    <img class="hero-scene-mobile" alt="" loading="lazy">
+
+    <div class="hero-scene-copy">
+      <span class="hero-copy-kicker">04 / FUTURE AI</span>
+      <h1>Imagine What's <span>Next.</span></h1>
+      <p>Exploring the next dimension of intelligent creativity.</p>
+    </div>
+  </div>
+
+  <!-- 04 — FUTURE AI 3D SCENE -->
+  <div class="hero-3d-layer" data-3d-scene="3">
+    <div class="hero-3d-art hm-art" data-hm-mode="ai"></div>
+
+    <div class="hero-scene-copy">
+      <span class="hero-copy-kicker">04 / BEYOND THE POSSIBLE</span>
+      <h1>Enter the <span>Unknown.</span></h1>
+      <p>Where intelligence meets imagination and new possibilities emerge.</p>
+    </div>
+  </div>
+
+</div>
+<!-- END ORVANTA IMAGE + 3D HERO SEQUENCE -->
+      <!-- ORVANTA FULL HERO LIQUID FLOW -->
+<div class="orvanta-fluid" aria-hidden="true">
+  <div class="fluid-sweep fluid-sweep-one"></div>
+  <div class="fluid-sweep fluid-sweep-two"></div>
+  <div class="fluid-sweep fluid-sweep-three"></div>
+</div>
+      
+      
+<!-- ORVANTA — HERO SCENE SELECTOR -->
+<div class="hero-scene-controls" id="heroSceneControls" aria-label="Explore ORVANTA departments">
+
+  <button type="button" class="hero-scene-btn is-active" data-hero-scene="0" aria-label="Video Editing">
+    <span class="hero-scene-number">01</span>
+    <span class="hero-scene-name">VIDEO EDITING</span>
+  </button>
+
+  <button type="button" class="hero-scene-btn" data-hero-scene="1" aria-label="Graphic Design">
+    <span class="hero-scene-number">02</span>
+    <span class="hero-scene-name">GRAPHIC DESIGN</span>
+  </button>
+
+  <button type="button" class="hero-scene-btn" data-hero-scene="2" aria-label="Website Development">
+    <span class="hero-scene-number">03</span>
+    <span class="hero-scene-name">WEB DEVELOPMENT</span>
+  </button>
+
+  <button type="button" class="hero-scene-btn" data-hero-scene="3" aria-label="Future AI and Technology">
+    <span class="hero-scene-number">04</span>
+    <span class="hero-scene-name">FUTURE AI</span>
+  </button>
+
+</div>
+<!-- END HERO SCENE SELECTOR -->      
+
+      <div class="hero-content">
+
+        <div class="hero-eyebrow">
+          <span class="status-dot"></span>
+          INDEPENDENT DIGITAL CREATIVE STUDIO
+        </div>
+
+        <h1>
+          <span class="hero-first-line">We Create</span><br>
+          <span class="hero-gradient">Beyond Limits.</span>
+        </h1>
+
+        <p class="hero-description">
+          A universe of technology, creativity and innovation.
+          We transform ambitious ideas into powerful digital experiences.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#portfolio" class="button-primary">
+            Explore Our Work <span>↗</span>
+          </a>
+
+          <a href="#about" class="button-secondary">
+            Discover ORVANTA
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong>01</strong>
+            <span>Featured Discipline</span>
+          </div>
+
+          <div>
+            <strong>∞</strong>
+            <span>Possibilities</span>
+          </div>
+
+          <div>
+            <strong>01</strong>
+            <span>Vision</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-ring ring-one"></div>
+        <div class="visual-ring ring-two"></div>
+        <div class="visual-ring ring-three"></div>
+
+        <div class="visual-core">
+  
+<svg class="creative-engine" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-label="ORVANTA Creative Engine">
+  <defs>
+    <linearGradient id="engineGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b99aff"/>
+      <stop offset="50%" stop-color="#54d6cf"/>
+      <stop offset="100%" stop-color="#d9b879"/>
+    </linearGradient>
+    <radialGradient id="engineGlow">
+      <stop offset="0%" stop-color="#54d6cf" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#54d6cf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="150" cy="150" r="125" fill="url(#engineGlow)"/>
+
+  <g class="engine-orbit">
+    <ellipse cx="150" cy="150" rx="116" ry="48" fill="none" stroke="#54d6cf" stroke-opacity=".65" stroke-width="1.2" transform="rotate(-35 150 150)"/>
+    <ellipse cx="150" cy="150" rx="116" ry="48" fill="none" stroke="#b99aff" stroke-opacity=".6" stroke-width="1.2" transform="rotate(55 150 150)"/>
+    <circle cx="266" cy="150" r="4" fill="#54d6cf"/>
+    <circle cx="34" cy="150" r="3" fill="#b99aff"/>
+  </g>
+
+  <g class="engine-orbit-reverse">
+    <circle cx="150" cy="150" r="91" fill="none" stroke="#54d6cf" stroke-opacity=".35" stroke-dasharray="3 8"/>
+    <circle cx="150" cy="59" r="3.5" fill="#d9b879"/>
+    <circle cx="150" cy="241" r="3.5" fill="#54d6cf"/>
+  </g>
+
+  <g class="engine-core">
+    <path d="M150 69 L218 111 L218 189 L150 231 L82 189 L82 111 Z"
+      fill="#101d2b" fill-opacity=".82" stroke="url(#engineGradient)" stroke-width="1.8"/>
+    <path d="M150 89 L200 119 L200 181 L150 211 L100 181 L100 119 Z"
+      fill="#162c3b" fill-opacity=".8" stroke="#54d6cf" stroke-opacity=".65"/>
+    <path d="M150 105 L184 125 L184 175 L150 195 L116 175 L116 125 Z"
+      fill="url(#engineGradient)" fill-opacity=".18" stroke="url(#engineGradient)" stroke-width="1.5"/>
+    <path d="M150 119 L177 150 L150 181 L123 150 Z"
+      fill="url(#engineGradient)" fill-opacity=".75" stroke="#d9b879" stroke-width="1.2"/>
+    <circle cx="150" cy="150" r="8" fill="#e8ffff"/>
+    <path d="M150 119 V89 M177 150 H200 M150 181 V211 M123 150 H100"
+      stroke="#54d6cf" stroke-opacity=".75" stroke-width="1.3"/>
+  </g>
+
+  <g class="engine-particles" fill="#54d6cf">
+    <circle cx="75" cy="86" r="2.5"/>
+    <circle cx="226" cy="83" r="2"/>
+    <circle cx="228" cy="218" r="3"/>
+    <circle cx="69" cy="208" r="2"/>
+    <circle cx="150" cy="37" r="2"/>
+  </g>
+
+  <path class="engine-scan" d="M95 150 H205" stroke="#e7ffff" stroke-width="1.5" stroke-opacity=".8"/>
+</svg>
+
+</div>
+
+        <div class="floating-label label-top">CREATIVITY</div>
+        <div class="floating-label label-right">TECHNOLOGY</div>
+        <div class="floating-label label-bottom">INNOVATION</div>
+      </div>
+
+      <div class="hero-bottom-label">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-line"></span>
+      </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about-section section-spacing" id="about">
+
+      <div class="section-heading">
+        <span class="section-kicker">01 / WHO WE ARE</span>
+        <h2>
+          One vision.<br>
+          <span class="muted-heading">Multiple dimensions.</span>
+        </h2>
+      </div>
+
+      <div class="about-content">
+        <p>
+          ORVANTA is an independent creative and technology universe
+          built around imagination, precision and digital innovation.
+        </p>
+
+        <p>
+          From intelligent software to cinematic storytelling,
+          every discipline operates as its own creative world —
+          connected by one ambitious vision.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- VIDEO EDITING PORTFOLIO -->
+    <section class="video-portfolio-section section-spacing" id="portfolio">
+      <div class="section-heading">
+        <span class="section-kicker">02 / SELECTED WORK</span>
+        <h2>Video Editing.<br><span class="muted-heading">Stories in motion.</span></h2>
+        <p>Explore short-form edits and long-form productions from ORVANTA.</p>
+      </div>
+
+      <div class="video-shelf" id="shortFormShelf">
+        <div class="video-shelf-heading">
+          <div><span class="shelf-index">01</span><h3>Short Form Videos</h3></div>
+          <span class="shelf-note">VERTICAL · 9:16</span>
+        </div>
+        <div class="short-video-grid" id="shortVideos">
+          <div class="portfolio-loading">Loading short-form videos...</div>
+        </div>
+      </div>
+
+      <div class="video-shelf" id="longFormShelf">
+        <div class="video-shelf-heading">
+          <div><span class="shelf-index">02</span><h3>Long Form Videos</h3></div>
+          <span class="shelf-note">LANDSCAPE · 16:9</span>
+        </div>
+        <div class="long-video-grid" id="longVideos">
+          <div class="portfolio-loading">Loading long-form videos...</div>
+        </div>
+      </div>
+      <p class="portfolio-status" id="portfolioStatus" aria-live="polite"></p>
+    </section>
+<!-- VIDEO VIEWER: SHORT + LONG FORM -->
+    <div class="video-viewer" id="videoViewer" aria-hidden="true">
+
+  <button class="video-viewer-close" id="closeVideoViewer"
+    type="button" aria-label="Close video">×</button>
+
+  <div class="video-viewer-inner">
+
+    <!-- PORTRAIT VIDEO -->
+    <div class="viewer-video-wrap">
+
+      <video id="portfolioPlayer"
+        controls
+        playsinline
+        preload="metadata"></video>
+
+      <!-- CLICKABLE TITLE -->
+      <div class="short-video-overlay">
+        <button type="button"
+          id="toggleViewerDetails"
+          class="short-title-toggle"
+          aria-expanded="false">
+          <span id="viewerTitle"></span>
+        </button>
+        <p id="viewerShortDescription" class="viewer-short-description"></p>
+      </div>
+
+    </div>
+
+    <!-- LANDSCAPE VIEWER: COMPLETELY SEPARATE FROM SHORTS -->
+    <section class="landscape-viewer-content" id="landscapeViewerContent" aria-hidden="true">
+      <div class="landscape-video-wrap" id="landscapeVideoWrap"></div>
+      <div class="landscape-viewer-copy">
+        <h2 id="landscapeViewerTitle"></h2>
+        <p class="landscape-short-description" id="landscapeShortDescription"></p>
+        <button type="button" class="landscape-show-more" id="landscapeShowMore"
+          aria-expanded="false">Show more</button>
+        <div class="landscape-full-details" id="landscapeFullDetails" hidden>
+          <p id="landscapeFullDescription"></p>
+          <div id="landscapeExtraDetails"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESCRIPTION OUTSIDE VIDEO -->
+    <aside class="viewer-details-panel"
+      id="viewerDetailsPanel"
+      aria-hidden="true">
+
+      <button type="button"
+        id="closeViewerDetails"
+        class="viewer-details-close"
+        aria-label="Close description">×</button>
+
+      <h3 id="viewerDetailsTitle"></h3>
+      <p id="viewerDetailsShortDescription" class="viewer-details-short-description"></p>
+      <p id="viewerDescription"></p>
+      <div id="viewerExtraDetails"></div>
+
+    </aside>
+
+  </div>
+</div>
+
+
+<!-- ORVANTA CREATOR TRANSITION -->
+<section class="creator-transition" aria-label="ORVANTA creator">
+
+  <div class="creator-transition-line"></div>
+
+  <div class="creator-image-wrap">
+    <div class="creator-image-glow"></div>
+    <img
+      src="assets/images/orvanta-profile.png"
+      alt="ORVANTA Creator"
+      class="creator-profile-image"
+    />
+  </div>
+
+  <div class="creator-transition-copy">
+    <span>THE CREATIVE MIND BEHIND</span>
+    <h2>ORVANTA<span>.</span></h2>
+    <p>One vision. Multiple creative dimensions.</p>
+  </div>
+
+  <div class="creator-transition-line"></div>
+
+</section>
+
+
+<!-- GRAPHIC DESIGNING PORTFOLIO -->
+<section class="graphic-design-section" id="graphic-design">
+
+  <div class="gd-topline">
+    <span>03 / VISUAL COMMUNICATION</span>
+    <span>ORVANTA CREATIVE DEPARTMENT</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="gd-hero">
+
+    <div class="gd-orbit gd-orbit-one"></div>
+    <div class="gd-orbit gd-orbit-two"></div>
+
+    <div class="gd-floating-shape gd-shape-one" data-drag>
+      <span></span>
+    </div>
+
+    <div class="gd-floating-shape gd-shape-two" data-drag>
+      <span></span>
+    </div>
+
+    <div class="gd-floating-shape gd-shape-three" data-drag>
+      <span></span>
+    </div>
+
+    <div class="gd-hero-copy">
+      <span class="gd-eyebrow">IDEAS MADE VISIBLE</span>
+
+      <h2 class="gd-main-title">
+        <span>GRAPHIC</span>
+        <span class="gd-title-second">DESIGN<span class="gd-period">.</span></span>
+      </h2>
+
+      <div class="gd-pen" aria-hidden="true">
+        <div class="gd-pen-body"></div>
+        <div class="gd-pen-grip"></div>
+        <div class="gd-pen-nib"></div>
+        <div class="gd-pen-shine"></div>
+      </div>
+
+      <p class="gd-hero-description">
+        We transform bold ideas into visual identities,
+        digital experiences and unforgettable designs.
+      </p>
+
+      <a href="#gd-disciplines" class="gd-explore-link">
+        EXPLORE THE DISCIPLINES <span>↘</span>
+      </a>
+    </div>
+
+    <div class="gd-side-note gd-side-note-left">FORM / COLOR / MEANING</div>
+    <div class="gd-side-note gd-side-note-right">EST. BY ORVANTA</div>
+
+  </div>
+
+  <!-- DESIGN DISCIPLINES -->
+  <div class="gd-disciplines" id="gd-disciplines">
+
+    <div class="gd-section-intro">
+      <span>THE CREATIVE FIELDS</span>
+      <h3>Different visions.<br><em>One creative universe.</em></h3>
+      <p>Explore the different dimensions of graphic design.</p>
+    </div>
+
+    
+<div class="gd-discipline-grid">
+
+  <!-- BRAND IDENTITY -->
+  <a href="projects/project.html?category=brand-identity"
+   class="gd-discipline-card gd-brand-card"
+   data-design-category="brand-identity">
+    <div class="gd-card-art">
+      <div class="gd-brand-symbol">A<span>.</span></div>
+      <div class="gd-brand-ring"></div>
+      <div class="gd-art-caption">IDENTITY / 001</div>
+    </div>
+
+    <div class="gd-card-info">
+      <span>01 — BRANDING</span>
+      <h3>Brand Identity</h3>
+      <p>Logos, visual systems and memorable brand worlds.</p>
+      <span class="gd-card-arrow">↗</span>
+    </div>
+
+  </a>
+
+  <!-- 3D EXPERIMENTS -->
+  <a href="projects/project.html?category=3d-experiments"
+   class="gd-discipline-card gd-motion-card"
+   data-design-category="3d-experiments">
+
+    <div class="gd-card-art">
+      <div class="gd-motion-orb"></div>
+      <div class="gd-motion-ring"></div>
+      <div class="gd-motion-line"></div>
+      <div class="gd-art-caption">DIMENSION / 002</div>
+    </div>
+
+    <div class="gd-card-info">
+      <span>02 — 3D & MOTION</span>
+      <h3>3D Experiments</h3>
+      <p>Dimensional visuals, motion concepts and digital art.</p>
+      <span class="gd-card-arrow">↗</span>
+    </div>
+
+  </a>
+
+  <!-- PRINT CULTURE -->
+  <a href="projects/project.html?category=print-culture"
+   class="gd-discipline-card gd-print-card"
+   data-design-category="print-culture">
+
+    <div class="gd-card-art">
+      <div class="gd-print-sheet">
+        <span>FORM<br>FOLLOWS<br>FEELING.</span>
+        <small>PRINT / OBJECT / STORY</small>
+      </div>
+      <div class="gd-print-disc"></div>
+      <div class="gd-art-caption">OBJECT / 003</div>
+    </div>
+
+    <div class="gd-card-info">
+      <span>03 — PRINT & PACKAGING</span>
+      <h3>Print Culture</h3>
+      <p>Posters, packaging and tactile visual experiences.</p>
+      <span class="gd-card-arrow">↗</span>
+    </div>
+
+  </a>
+
+  <!-- SOCIAL CREATIVES -->
+  <a href="projects/project.html?category=social-creatives"
+   class="gd-discipline-card gd-social-card"
+   data-design-category="social-creatives">
+
+    <div class="gd-card-art">
+      <div class="gd-social-tile gd-social-tile-one">MAKE<br>IT<br>MATTER.</div>
+      <div class="gd-social-tile gd-social-tile-two">VISUAL<br>STORIES</div>
+      <div class="gd-art-caption">DIGITAL / 004</div>
+    </div>
+
+    <div class="gd-card-info">
+      <span>04 — DIGITAL</span>
+      <h3>Social Creatives</h3>
+      <p>Campaigns, digital artwork and social media visuals.</p>
+      <span class="gd-card-arrow">↗</span>
+    </div>
+
+  </a>
+
+  <!-- UI / UX DESIGN -->
+  <a href="projects/project.html?category=ui-ux-design"
+     class="gd-discipline-card gd-uiux-card"
+     data-design-category="ui-ux-design">
+
+    <div class="gd-card-art">
+      <div class="gd-art-caption">INTERFACE / 005</div>
+      <div class="gd-social-tile gd-social-tile-one">DESIGN<br>WITH<br>PURPOSE.</div>
+      <div class="gd-social-tile gd-social-tile-two">USER<br>EXPERIENCE</div>
+    </div>
+
+    <div class="gd-card-info">
+      <span>05 — DIGITAL INTERFACES</span>
+      <h3>UI / UX Design</h3>
+      <p>Intuitive interfaces, app screens and digital experiences.</p>
+      <span class="gd-card-arrow">↗</span>
+    </div>
+
+  </a>
+
+  <!-- PACKAGING DESIGN -->
+  <a href="projects/project.html?category=packaging-design"
+     class="gd-discipline-card gd-packaging-card"
+     data-design-category="packaging-design">
+
+    <div class="gd-card-art">
+      <div class="gd-art-caption">PRODUCT / 006</div>
+      <div class="gd-brand-symbol">P<span>.</span></div>
+      <div class="gd-brand-ring"></div>
+    </div>
+
+    <div class="gd-card-info">
+      <span>06 — PRODUCT PRESENTATION</span>
+      <h3>Packaging Design</h3>
+      <p>Product packaging, labels and distinctive brand presentation.</p>
+      <span class="gd-card-arrow">↗</span>
+    </div>
+
+  </a>
+
+</div>
+
+  </div>
+
+    <!-- LIVE GRAPHIC DESIGN PROJECTS -->
+
+  <div class="gd-live-portfolio" id="gd-live-portfolio">
+
+    <div class="gd-live-heading">
+      <span class="gd-live-kicker">04 / SELECTED CREATIVE WORK</span>
+
+      <h3>
+        Designed to<br>
+        <span>make an impression.</span>
+      </h3>
+
+      <p>
+        A collection of visual identities, digital artwork
+        and creative experiments by ORVANTA.
+      </p>
+    </div>
+
+    <div class="gd-project-grid" id="graphicDesignGrid">
+      <div class="gd-project-loading">
+        Loading graphic design projects...
+      </div>
+    </div>
+
+    <p
+      class="gd-project-status"
+      id="graphicDesignStatus"
+      aria-live="polite">
+    </p>
+
+  </div>
+  
+  <div class="gd-bottom-line">
+    <span>THINK DIFFERENTLY. DESIGN FEARLESSLY.</span>
+    <span>ORVANTA® — VISUAL DESIGN</span>
+  </div>
+
+</section>
+
+<!-- 3D ANIMATED WEBSITE — LIVE IFRAME GALLERY -->
+<section class="animated-websites-section" id="3d-animated-websites">
+
+  <div class="animated-websites-heading">
+    <span class="section-kicker">05 / IMMERSIVE WEB EXPERIENCES</span>
+    <h2>3D Animated <span>Website.</span></h2>
+    <p>Living digital worlds, moving in real time.</p>
+  </div>
+
+  <div class="animated-websites-grid" id="animatedWebsitesGrid">
+    <div class="animated-websites-empty">
+      3D animated website experiences will appear here.
+    </div>
+  </div>
+
+  <p class="portfolio-status"
+     id="animatedWebsitesStatus"
+     aria-live="polite"></p>
+
+</section>
+
+<!-- WEBSITE DEVELOPMENT — LIVE PROJECTS -->
+<section class="website-portfolio-section section-spacing" id="website-development">
+  <div class="section-heading">
+    <span class="section-kicker">05 / SELECTED DIGITAL EXPERIENCES</span>
+    <h2 class="website-liquid-heading">
+  Website Development.
+  <br>
+  <span>Built to be experienced.</span>
+</h2>
+    <p>Explore live websites and digital experiences developed by ORVANTA.</p>
+  </div>
+
+  <div class="website-project-grid" id="websiteDevelopmentGrid">
+    <div class="portfolio-loading">Loading website projects...</div>
+  </div>
+
+  <p class="portfolio-status" id="websiteDevelopmentStatus" aria-live="polite"></p>
+</section>
+    <!-- CONTACT -->
+
+    <section class="contact-section section-spacing" id="contact">
+
+      <span class="section-kicker">03 / START A CONVERSATION</span>
+
+      <h2>
+        Have an ambitious<br>
+        <span class="hero-gradient">idea in mind?</span>
+      </h2>
+
+      <p>Let's turn possibilities into something extraordinary.</p>
+
+      <a href="mailto:hello@orvanta.com" class="button-primary">
+        Get In Touch <span>↗</span>
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <a href="index.html" class="footer-brand">ORVANTA<span>.</span></a>
+    <p>Independent minds. Limitless possibilities.</p>
+    <span>© <span id="currentYear"></span> ORVANTA. All rights reserved.</span>
+  </footer>
+
+  <script src="account.js?v=5"></script>
+<script src="script.js?v=5"></script>
+<script src="portfolio.js"></script>
+<script src="hero-monitor.js" defer></script>
+
+  <!-- ORVANTA: logo ki shakal CSS ko deta hai taake roshni sirf logo par chale -->
+  <script>
+  (() => {
+    const img = document.querySelector("[data-brand-logo]");
+    if (!img) return;
+    let last = "";
+    async function apply() {
+      const src = img.src;
+      if (!src || src === last) return;
+      last = src;
+      try {
+        const res = await fetch(src, { cache: "reload" });
+        if (!res.ok) return;
+        const url = URL.createObjectURL(await res.blob());
+        if (src === last) img.parentElement.style.setProperty("--brand-logo", `url("${url}")`);
+      } catch (e) {}
+    }
+    new MutationObserver(apply).observe(img, { attributes: true, attributeFilter: ["src"] });
+    apply();
+  })();
+  </script>
+
+</body>
+</html>
