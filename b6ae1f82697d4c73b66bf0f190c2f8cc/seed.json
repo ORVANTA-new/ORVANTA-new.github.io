@@ -1,0 +1,61 @@
+{
+ "site": "Meridian Justice",
+ "collections": {
+  "services": [
+   {
+    "id": "l1",
+    "name": "Family law consultation",
+    "meta": "Marriage, khula, custody, inheritance \u00b7 45 minutes",
+    "price": 5000,
+    "stock": 10,
+    "badge": "Family",
+    "unit": ""
+   },
+   {
+    "id": "l2",
+    "name": "Property dispute review",
+    "meta": "Title checks, tenancy, land records \u00b7 45 minutes",
+    "price": 7500,
+    "stock": 8,
+    "badge": "Property",
+    "unit": ""
+   },
+   {
+    "id": "l3",
+    "name": "Criminal defence",
+    "meta": "Bail, FIR quashing, trial support \u00b7 60 minutes",
+    "price": 10000,
+    "stock": 5,
+    "badge": "Criminal",
+    "unit": ""
+   },
+   {
+    "id": "l4",
+    "name": "Company and contracts",
+    "meta": "Registration, agreements, filings \u00b7 60 minutes",
+    "price": 12000,
+    "stock": 6,
+    "badge": "Corporate",
+    "unit": ""
+   },
+   {
+    "id": "l5",
+    "name": "Cyber and online harassment",
+    "meta": "Complaints and evidence preparation \u00b7 30 minutes",
+    "price": 4000,
+    "stock": 9,
+    "badge": "Cyber",
+    "unit": ""
+   },
+   {
+    "id": "l6",
+    "name": "Labour and employment",
+    "meta": "Wrongful termination, dues, contracts \u00b7 45 minutes",
+    "price": 6000,
+    "stock": 7,
+    "badge": "Labour",
+    "unit": ""
+   }
+  ]
+ }
+}

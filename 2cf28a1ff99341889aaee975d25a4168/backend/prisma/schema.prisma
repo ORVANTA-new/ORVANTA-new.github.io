@@ -1,0 +1,259 @@
+// NEXORA production schema (PostgreSQL). Run: npx prisma migrate dev
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  url      = env("DATABASE_URL")
+  provider = "postgresql"
+}
+
+enum Role {
+  CUSTOMER
+  SELLER
+  RIDER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  PACKED
+  SHIPPED
+  DELIVERED
+  RETURNED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  CARD
+  PAYPAL
+  APPLE_PAY
+  COD
+  BNPL
+  WALLET
+}
+
+enum VendorStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String
+  passwordHash  String?
+  googleId      String?        @unique
+  appleId       String?        @unique
+  role          Role           @default(CUSTOMER)
+  walletBalance Decimal        @default(0) @db.Decimal(12, 2)
+  points        Int            @default(0)
+  createdAt     DateTime       @default(now())
+  vendor        Vendor?
+  addresses     Address[]
+  orders        Order[]
+  reviews       Review[]
+  wishlist      WishlistItem[]
+  ledger        LedgerEntry[]
+  notifications Notification[]
+  messages      ChatMessage[]
+}
+
+model Address {
+  id     String  @id @default(cuid())
+  userId String
+  user   User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name   String
+  phone  String
+  line1  String
+  city   String
+  isDefault Boolean @default(false)
+  orders Order[]
+}
+
+model Vendor {
+  id             String       @id @default(cuid())
+  userId         String       @unique
+  user           User         @relation(fields: [userId], references: [id])
+  storeName      String
+  status         VendorStatus @default(PENDING)
+  commissionRate Decimal      @default(0.10) @db.Decimal(4, 3)
+  products       Product[]
+  payouts        Payout[]
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  products Product[]
+}
+
+model Product {
+  id         String         @id @default(cuid())
+  vendorId   String
+  vendor     Vendor         @relation(fields: [vendorId], references: [id])
+  categoryId String
+  category   Category       @relation(fields: [categoryId], references: [id])
+  name       String
+  description String
+  basePrice  Decimal        @db.Decimal(12, 2)
+  modelUrl   String?
+  isActive   Boolean        @default(true)
+  createdAt  DateTime       @default(now())
+  variants   Variant[]
+  reviews    Review[]
+  wishlisted WishlistItem[]
+
+  @@index([categoryId])
+  @@index([name])
+}
+
+model Variant {
+  id        String      @id @default(cuid())
+  productId String
+  product   Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku       String      @unique
+  color     String?
+  size      String?
+  storage   String?
+  price     Decimal     @db.Decimal(12, 2)
+  stock     Int         @default(0)
+  lowStockAt Int        @default(5)
+  items     OrderItem[]
+}
+
+model Order {
+  id         String      @id @default(cuid())
+  number     String      @unique
+  userId     String
+  user       User        @relation(fields: [userId], references: [id])
+  addressId  String
+  address    Address     @relation(fields: [addressId], references: [id])
+  status     OrderStatus @default(PENDING)
+  subtotal   Decimal     @db.Decimal(12, 2)
+  shipping   Decimal     @default(0) @db.Decimal(12, 2)
+  discount   Decimal     @default(0) @db.Decimal(12, 2)
+  total      Decimal     @db.Decimal(12, 2)
+  couponCode String?
+  trackingNo String?
+  createdAt  DateTime    @default(now())
+  items      OrderItem[]
+  payment    Payment?
+  flags      FraudFlag[]
+
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId String
+  variant   Variant @relation(fields: [variantId], references: [id])
+  qty       Int
+  unitPrice Decimal @db.Decimal(12, 2)
+  commission Decimal @db.Decimal(12, 2)
+}
+
+model Payment {
+  id        String        @id @default(cuid())
+  orderId   String        @unique
+  order     Order         @relation(fields: [orderId], references: [id])
+  method    PaymentMethod
+  amount    Decimal       @db.Decimal(12, 2)
+  providerRef String?
+  paidAt    DateTime?
+  refundedAt DateTime?
+}
+
+model Payout {
+  id        String   @id @default(cuid())
+  vendorId  String
+  vendor    Vendor   @relation(fields: [vendorId], references: [id])
+  amount    Decimal  @db.Decimal(12, 2)
+  scheduledFor DateTime
+  paidAt    DateTime?
+}
+
+model LedgerEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  amount    Decimal  @db.Decimal(12, 2)
+  reason    String
+  orderId   String?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  rating    Int
+  body      String
+  mediaUrls String[]
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model WishlistItem {
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  folder    String  @default("Saved")
+
+  @@id([userId, productId])
+}
+
+model Coupon {
+  id      String   @id @default(cuid())
+  code    String   @unique
+  percent Int
+  active  Boolean  @default(true)
+  expiresAt DateTime?
+}
+
+model FlashSale {
+  id      String   @id @default(cuid())
+  name    String
+  percent Int
+  startsAt DateTime
+  endsAt  DateTime
+}
+
+model FraudFlag {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id])
+  reason    String
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  roomId    String
+  senderId  String
+  sender    User     @relation(fields: [senderId], references: [id])
+  text      String
+  createdAt DateTime @default(now())
+
+  @@index([roomId, createdAt])
+}

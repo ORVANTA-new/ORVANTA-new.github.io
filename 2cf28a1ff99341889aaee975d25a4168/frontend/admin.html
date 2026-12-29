@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NEXORA Admin – Analytics</title>
+<meta name="claude:search" content="NEXORA admin command center. Executive KPIs, revenue area chart with daily weekly monthly toggle, category donut, vendor leaderboard, traffic funnel, retention cohort table, regional heatmap, flash sale scheduler, coupon builder, vendor approval queue and fraud flags. Glass dark and light theme.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#f3f4fb;--fg:#12142a;--mute:#5d6182;--glass:rgba(255,255,255,.66);--line:rgba(30,30,80,.13);--a:#6d4aff;--b:#00a9c9;--c:#e8368f;--ok:#12a36b;--bad:#d8344a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070816;--fg:#eef0ff;--mute:#9a9fc8;--glass:rgba(24,26,56,.58);--line:rgba(255,255,255,.12);--a:#8b72ff;--b:#2fd4f0;--c:#ff6fb7;--bad:#ff6b7d}}
+:root[data-theme="dark"]{--bg:#070816;--fg:#eef0ff;--mute:#9a9fc8;--glass:rgba(24,26,56,.58);--line:rgba(255,255,255,.12);--a:#8b72ff;--b:#2fd4f0;--c:#ff6fb7;--bad:#ff6b7d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(38vw 38vw at 10% 0,color-mix(in srgb,var(--a) 30%,transparent),transparent),radial-gradient(34vw 34vw at 95% 15%,color-mix(in srgb,var(--b) 24%,transparent),transparent)}
+h1,h2,h3,.num{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.glass{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:18px}
+.btn{border:0;border-radius:999px;padding:9px 16px;font-weight:600;background:linear-gradient(120deg,var(--a),var(--b));color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--fg)}
+.btn.sm{padding:5px 12px;font-size:13px}
+.btn.bad{background:var(--bad)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 18px;margin:10px max(10px,2vw)}
+header h1{font-size:22px;flex:1;min-width:180px}
+.in{border-radius:12px;border:1px solid var(--line);background:var(--glass);color:var(--fg);padding:8px 12px;font:inherit;min-width:0}
+main{max-width:1280px;margin:0 auto;padding:0 max(12px,2vw) 50px;display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{padding:14px}.kpi .num{display:block;font-size:26px;font-weight:700}
+.mute{color:var(--mute)}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.card{padding:16px}
+.card h3{font-size:17px;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:5px 13px;border-radius:999px}
+.seg button[aria-pressed=true]{background:var(--a);color:#fff}
+svg{display:block;width:100%}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0}
+.bar span:first-child{width:112px;flex:none;color:var(--mute)}
+.bar i{display:block;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--a),var(--b))}
+.bar div{flex:1;background:var(--line);border-radius:9px}
+table{border-collapse:collapse;width:100%}
+td,th{padding:7px 9px;text-align:center;font-weight:500}
+th{color:var(--mute)}
+td:first-child,th:first-child{text-align:left}
+.heat{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.heat div{padding:12px;border-radius:12px;display:flex;justify-content:space-between}
+.legend{display:grid;gap:4px;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:8px}
+.form{display:grid;gap:8px;margin-bottom:12px}
+.li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.tag{font-size:12px;font-weight:600}
+.ok{color:var(--ok)}.warn{color:var(--bad)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 18px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:820px){.row2{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="glass">
+ <h1>NEXORA Admin</h1><a class="btn ghost" href="index.html">Open store</a>
+ <input class="in" id="api" value="http://localhost:4000" aria-label="API address" size="22">
+ <input class="in" id="em" value="admin@nexora.dev" aria-label="Admin email" size="18">
+ <input class="in" id="pw" type="password" value="nexora123" aria-label="Password" size="10">
+ <button class="btn" id="conn">Connect to API</button>
+ <span class="mute" id="st">Showing sample data</span>
+ <button class="btn ghost" id="theme" aria-label="Toggle light and dark mode">◐</button>
+</header>
+<main>
+ <div class="kpis" id="kpis"></div>
+ <div class="row2">
+  <div class="card glass"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3>Sales revenue</h3>
+   <div class="seg" id="rng" role="group" aria-label="Range"><button data-r="d" aria-pressed="true">Daily</button><button data-r="w" aria-pressed="false">Weekly</button><button data-r="m" aria-pressed="false">Monthly</button></div></div>
+   <svg id="area" viewBox="0 0 600 220" preserveAspectRatio="none" style="height:230px" role="img" aria-label="Revenue area chart"></svg></div>
+  <div class="card glass"><h3>Category performance</h3><svg id="donut" viewBox="0 0 36 36" style="max-width:190px;margin:auto"></svg><div class="legend" id="leg"></div></div>
+ </div>
+ <div class="row3">
+  <div class="card glass"><h3>Top vendors</h3><div id="ven"></div></div>
+  <div class="card glass"><h3>Conversion funnel</h3><div id="fun"></div></div>
+  <div class="card glass"><h3>Traffic sources</h3><div id="tra"></div></div>
+ </div>
+ <div class="row3">
+  <div class="card glass"><h3>Customer retention by cohort</h3><div style="overflow-x:auto"><table id="coh"></table></div></div>
+  <div class="card glass"><h3>Active shoppers by region</h3><div class="heat" id="reg"></div></div>
+ </div>
+ <div class="row3">
+  <div class="card glass"><h3>Flash sale scheduler</h3>
+   <div class="form"><input class="in" id="fn" placeholder="Sale name"><div style="display:flex;gap:8px"><input class="in" id="fp" type="number" min="1" max="90" placeholder="Percent off" style="flex:1"></div>
+   <input class="in" id="fs" type="datetime-local" aria-label="Starts"><input class="in" id="fe" type="datetime-local" aria-label="Ends"><button class="btn" id="fadd">Schedule sale</button></div><div id="fl"></div></div>
+  <div class="card glass"><h3>Coupon builder</h3>
+   <div class="form"><input class="in" id="cc" placeholder="Code, for example WINTER15"><input class="in" id="cp" type="number" min="1" max="90" placeholder="Percent off"><button class="btn" id="cadd">Create coupon</button></div><div id="cl"></div></div>
+  <div class="card glass"><h3>Vendor approval queue</h3><div id="vq"></div></div>
+  <div class="card glass"><h3>Suspicious orders</h3><div id="fr"></div></div>
+ </div>
+ <div><button class="btn ghost" id="csv">Export CSV</button></div>
+</main>
+<div class="toast glass" id="toast" role="status"></div>
+<script>
+var $=function(s){return document.querySelector(s)},COL=['#8b72ff','#2fd4f0','#ff6fb7','#f5b700','#12a36b','#ff8a4c'];
+var TOK=null,BASE='',range='d',D=null,poll=null;
+var coupons=[{code:'NEXORA10',percent:10}],sales=[],
+ vendors=[{id:5,name:'Nova Labs',status:'pending'},{id:6,name:'Orbit Home',status:'pending'}],
+ fraud=[{id:'NX-1039',total:1840,reason:'High-value order from a new account'},{id:'NX-1033',total:640,reason:'Three failed card attempts'}];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function toast(m){var t=$('#toast');t.textContent=m;t.className='toast glass on';setTimeout(function(){t.className='toast glass'},2200)}
+function fmt(n){return n>=1e6?'$'+(n/1e6).toFixed(2)+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+n}
+function sample(r){var n=r=='w'?8:12,s=[];for(var i=0;i<n;i++)s.push(Math.round(30+i*6+((i*37)%11)*4+(r=='m'?i*25:0)));
+ return {kpis:{gmv:1840000,revenue:412000,profit:131000,conversion:3.9,aov:96.4,abandonment:61},series:s,
+ categories:[['Electronics',34],['Gaming',22],['Fashion',18],['Smart Home',14],['Luxury',8],['Digital',4]],
+ vendors:[{name:'Vendor One',sales:48200},{name:'Pixel Forge',sales:31900},{name:'Urban Thread',sales:22750}],
+ traffic:[['Organic',42],['Social',23],['Paid ads',21],['Direct',14]],
+ funnel:[['Visits',100],['Product views',61],['Added to cart',38],['Checkout started',19],['Paid',3.9]],
+ cohorts:[[100,42,31,26,22],[100,45,34,28],[100,44,33],[100,47],[100]],
+ regions:[['South Asia',91],['North America',82],['Europe',74],['East Asia',68],['Middle East',57],['LATAM',45],['Africa',33],['Oceania',28]]}}
+function call(method,path,body){
+ if(!TOK)return Promise.resolve(null);
+ return fetch(BASE+path,{method:method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+TOK},body:body?JSON.stringify(body):undefined})
+  .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Request failed');return j})})}
+function bars(el,rows,fmtv){var mx=Math.max.apply(null,rows.map(function(r){return r[1]}));
+ $(el).innerHTML=rows.map(function(r){return '<div class="bar"><span>'+esc(r[0])+'</span><div><i style="width:'+(r[1]/mx*100)+'%"></i></div><b>'+fmtv(r[1])+'</b></div>'}).join('')}
+function draw(){
+ var k=D.kpis;
+ $('#kpis').innerHTML=[['GMV',fmt(k.gmv)],['Revenue',fmt(k.revenue)],['Net profit',fmt(k.profit)],['Conversion rate',k.conversion+'%'],['Average order value','$'+k.aov],['Cart abandonment',k.abandonment+'%']].map(function(x){return '<div class="kpi glass"><span class="mute">'+x[0]+'</span><span class="num">'+x[1]+'</span></div>'}).join('');
+ var s=D.series,mx=Math.max.apply(null,s),st=600/(s.length-1),p=s.map(function(v,i){return (i*st)+','+(210-v/mx*190)}).join(' ');
+ $('#area').innerHTML='<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b72ff" stop-opacity=".55"/><stop offset="1" stop-color="#2fd4f0" stop-opacity="0"/></linearGradient></defs><polygon points="0,220 '+p+' 600,220" fill="url(#g)"/><polyline points="'+p+'" fill="none" stroke="#8b72ff" stroke-width="3" vector-effect="non-scaling-stroke"/>';
+ var cum=0;$('#donut').innerHTML=D.categories.map(function(c,i){var o=25-cum;cum+=c[1];return '<circle cx="18" cy="18" r="15.9" fill="none" stroke="'+COL[i]+'" stroke-width="5" stroke-dasharray="'+c[1]+' '+(100-c[1])+'" stroke-dashoffset="'+o+'"/>'}).join('');
+ $('#leg').innerHTML=D.categories.map(function(c,i){return '<span style="--k:'+COL[i]+'">'+esc(c[0])+' '+c[1]+'%</span>'}).join('');
+ bars('#ven',D.vendors.map(function(v){return [v.name,v.sales]}),fmt);
+ bars('#fun',D.funnel,function(v){return v+'%'});
+ bars('#tra',D.traffic,function(v){return v+'%'});
+ $('#coh').innerHTML='<tr><th>Cohort</th>'+[0,1,2,3,4].map(function(i){return '<th>Month '+i+'</th>'}).join('')+'</tr>'+D.cohorts.map(function(r,i){return '<tr><td>'+['Aug','Sep','Oct','Nov','Dec'][i]+'</td>'+[0,1,2,3,4].map(function(j){var v=r[j];return v==null?'<td></td>':'<td style="background:color-mix(in srgb,var(--a) '+Math.round(v*.8)+'%,transparent)">'+v+'%</td>'}).join('')+'</tr>'}).join('');
+ $('#reg').innerHTML=D.regions.map(function(r){return '<div style="background:color-mix(in srgb,var(--b) '+Math.round(r[1]*.6)+'%,transparent)"><span>'+esc(r[0])+'</span><b>'+r[1]+'</b></div>'}).join('')}
+function lists(){
+ $('#fl').innerHTML=sales.length?sales.map(function(f){return '<div class="li"><span>'+esc(f.name)+'<br><span class="mute">'+esc(f.start.replace('T',' '))+' to '+esc(f.end.replace('T',' '))+'</span></span><b>'+f.percent+'% off</b></div>'}).join(''):'<p class="mute">No sales scheduled. Fill in the form to add one.</p>';
+ $('#cl').innerHTML=coupons.map(function(c){return '<div class="li"><b>'+esc(c.code)+'</b><span>'+c.percent+'% off</span></div>'}).join('');
+ var pend=vendors.filter(function(v){return v.status=='pending'});
+ $('#vq').innerHTML=pend.length?pend.map(function(v){return '<div class="li"><span>'+esc(v.name)+'</span><span><button class="btn sm" data-v="'+v.id+'" data-s="approved">Approve</button> <button class="btn ghost sm" data-v="'+v.id+'" data-s="rejected">Reject</button></span></div>'}).join(''):'<p class="mute">No vendors waiting for approval.</p>';
+ $('#fr').innerHTML=fraud.length?fraud.map(function(f){return '<div class="li"><span><b>'+esc(f.id)+'</b> <span class="warn">$'+f.total+'</span><br><span class="mute">'+esc(f.reason)+'</span></span><button class="btn ghost sm" data-f="'+esc(f.id)+'">Mark reviewed</button></div>'}).join(''):'<p class="mute">Nothing flagged right now.</p>'}
+function load(){
+ var q=TOK?call('GET','/api/admin/analytics?range='+range).catch(function(){return null}):Promise.resolve(null);
+ q.then(function(d){D=d||sample(range);draw()})}
+$('#rng').onclick=function(e){var b=e.target.closest('button');if(!b)return;range=b.dataset.r;this.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});load()};
+$('#conn').onclick=function(){
+ BASE=$('#api').value.replace(/\/$/,'');
+ fetch(BASE+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('#em').value,password:$('#pw').value})})
+ .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})})
+ .then(function(j){
+  if(j.role!='admin')throw new Error('This account is not an admin');
+  TOK=j.token;$('#st').textContent='Connected to '+BASE;toast('Connected. Showing live data.');
+  Promise.all([call('GET','/api/admin/vendors'),call('GET','/api/admin/coupons'),call('GET','/api/admin/fraud'),call('GET','/api/admin/flash-sales')]).then(function(r){
+   vendors=r[0].filter(function(v){return v.status=='pending'});coupons=r[1];fraud=r[2];sales=r[3];lists()});
+  load();clearInterval(poll);poll=setInterval(load,10000)})
+ .catch(function(e){toast(e.message=='Failed to fetch'?'Could not reach the API. Start the backend and try again.':e.message)})};
+$('#fadd').onclick=function(){
+ var f={name:$('#fn').value.trim(),percent:+$('#fp').value,start:$('#fs').value,end:$('#fe').value};
+ if(!f.name||!(f.percent>0)||!f.start||!f.end||f.end<=f.start){toast('Add a name, a percent and an end time after the start time.');return}
+ call('POST','/api/admin/flash-sales',f).then(function(){sales.push(f);lists();toast('Sale scheduled')}).catch(function(e){toast(e.message)})};
+$('#cadd').onclick=function(){
+ var c={code:$('#cc').value.trim().toUpperCase(),percent:+$('#cp').value};
+ if(!c.code||!(c.percent>0&&c.percent<=90)){toast('Enter a code and a percent from 1 to 90.');return}
+ if(coupons.some(function(x){return x.code==c.code})){toast('That code already exists.');return}
+ call('POST','/api/admin/coupons',c).then(function(){coupons.push(c);lists();$('#cc').value='';toast('Coupon created')}).catch(function(e){toast(e.message)})};
+$('#vq').onclick=function(e){var b=e.target.closest('button');if(!b)return;
+ call('PATCH','/api/admin/vendors/'+b.dataset.v,{status:b.dataset.s}).then(function(){vendors=vendors.filter(function(v){return v.id!=b.dataset.v});lists();toast(b.dataset.s=='approved'?'Vendor approved':'Vendor rejected')}).catch(function(e){toast(e.message)})};
+$('#fr').onclick=function(e){var b=e.target.closest('button');if(!b)return;fraud=fraud.filter(function(f){return f.id!=b.dataset.f});lists();toast('Marked as reviewed')};
+$('#csv').onclick=function(){
+ var rows=[['Metric','Value']].concat(Object.keys(D.kpis).map(function(k){return [k,D.kpis[k]]}),D.categories.map(function(c){return ['Category '+c[0],c[1]+'%']}),D.vendors.map(function(v){return ['Vendor '+v.name,v.sales]}),D.series.map(function(v,i){return ['Revenue point '+(i+1),v]}));
+ var u=URL.createObjectURL(new Blob([rows.map(function(r){return r.join(',')}).join('\n')],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='nexora-analytics.csv';a.click();toast('CSV export started')};
+$('#theme').onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+load();lists();
+</script>
+</body>
+</html>

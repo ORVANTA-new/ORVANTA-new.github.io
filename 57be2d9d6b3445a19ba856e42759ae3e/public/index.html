@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luma Goods - Small things for a softer home</title>
+<meta name="description" content="Candles, lamps, mugs and notebooks chosen for how they feel in your hands. Add to your cart and check out in one step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="left">
+<canvas id="fx"></canvas>
+<header class="nav"><a class="brand" href="#top">Luma Goods</a><nav><a href="#feat">Why us</a><a href="#list">Shop</a><a href="#book">Book</a></nav><button id="cartbtn" class="ghost" type="button">Cart <span id="cn">0</span></button></header>
+<main id="top">
+<section class="hero">
+  <h1 id="h1">Small things for a softer home</h1>
+  <p class="sub">Candles, lamps, mugs and notebooks chosen for how they feel in your hands. Add to your cart and check out in one step.</p>
+  <div class="cta"><a class="btn" href="#book">Shop the collection</a><a class="ghost" href="#list">Browse</a></div>
+</section>
+<section id="feat" class="feat"><div class="rv"><h3>Real stock</h3><p>Stock is checked on the server, so you never pay for something that is gone.</p></div><div class="rv"><h3>Fair delivery</h3><p>Cash on delivery across Pakistan, or pay by bank transfer.</p></div><div class="rv"><h3>Easy returns</h3><p>Not right? Tell us within seven days and we will sort it out.</p></div></section>
+<section id="list" class="list">
+  <h2>This season</h2>
+  <input id="q" type="search" placeholder="Search products" aria-label="Search products">
+  <div id="cards" class="cards"></div>
+</section>
+<section id="book" class="book">
+  <h2>Checkout</h2>
+  <p class="intro">Your cart is below. The server recalculates the total, so the price you see is the price you pay.</p>
+  <div id="cart"></div>
+  <form id="f" autocomplete="on">
+    <label>Your name<input name="name" type="text" required autocomplete="name" maxlength="80"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>Delivery address<textarea name="address" required maxlength="300"></textarea></label>
+    <label>Payment<select name="payment"><option>Cash on delivery</option><option>Bank transfer</option></select></label>
+    <button class="btn" type="submit">Place order</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><span>&copy; Luma Goods (demo website)</span><span><b id="cnt">0</b> requests received</span><a href="admin.html">Admin</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

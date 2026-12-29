@@ -1,0 +1,1 @@
+window.SITE={"col": "services", "type": "consultation", "action": "Book", "cur": "Rs", "left": "slots this week", "thanks": "Your consultation request is received.", "cart": false, "itemRequired": true};

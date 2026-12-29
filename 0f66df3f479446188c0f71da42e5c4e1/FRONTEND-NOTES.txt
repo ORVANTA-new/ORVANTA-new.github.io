@@ -1,0 +1,21 @@
+NEXORA — SOCIAL MEDIA WEBSITE
+
+This is a front-end social media website concept styled to match the original NEXORA project (glassmorphism panels, aurora gradients, typography, spacing, responsive layout and light/dark theme).
+
+Features included:
+- Social feed with sample posts and like interactions
+- Stories row
+- Create and publish text posts locally in the page
+- Discover communities with join/leave interaction
+- People suggestions and follow interaction
+- Messages UI with local message sending
+- Profile section
+- Trending topics and search feedback
+- Responsive desktop and mobile navigation
+- Light/dark theme toggle
+
+Run:
+1. Open the frontend folder in VS Code.
+2. Open index.html with Live Server (or open it directly in a browser).
+
+Note: This is a front-end prototype. Posts, accounts, messages, uploads, authentication and follow/community data are demo interactions and are not saved to a server. The original e-commerce backend/admin are intentionally not included because their data model and APIs are commerce-specific.

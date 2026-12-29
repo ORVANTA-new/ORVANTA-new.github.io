@@ -1,0 +1,1 @@
+window.SITE={"col": "animals", "type": "sponsorship", "action": "Sponsor", "cur": "Rs", "left": "sponsor slots", "thanks": "Thank you for standing with the wild.", "cart": false, "itemRequired": true};

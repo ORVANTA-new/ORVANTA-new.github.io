@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aalam - a living planet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="loader">Growing continents...</div>
+<div id="bar"><i></i></div>
+<main>
+  <section class="s hero">
+    <h1>Aalam</h1>
+    <p>A living planet, grown from code. Every coastline, cloud and crater here is generated on your device. There are no image files.</p>
+    <p class="hint">Scroll to fly in</p>
+  </section>
+  <section class="s r">
+    <h2>Land</h2>
+    <p>Mountains, forests, deserts and ice caps rise from layered noise, then settle under one sun. Low ground turns green, high ground turns to rock and snow.</p>
+  </section>
+  <section class="s">
+    <h2>Sky</h2>
+    <p>Clouds drift on their own shell, a little faster than the ground beneath. A thin blue haze wraps the rim, brightest where the sun reaches it.</p>
+  </section>
+  <section class="s r">
+    <h2>Moon</h2>
+    <p>A cratered companion keeps its orbit. Keep scrolling and it swings in front of the planet, then behind it.</p>
+  </section>
+  <section class="s end">
+    <h2>Your world</h2>
+    <p>Move the sun to change the time of day, or grow a different planet.</p>
+    <label class="ctl">Time of day
+      <input id="sun" type="range" min="0" max="360" value="40">
+    </label>
+    <button id="regen" type="button">Grow a new planet</button>
+  </section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

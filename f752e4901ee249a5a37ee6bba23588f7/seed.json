@@ -1,0 +1,61 @@
+{
+ "site": "Wildbound",
+ "collections": {
+  "animals": [
+   {
+    "id": "a1",
+    "name": "Shira the snow leopard",
+    "meta": "Hushe Valley \u00b7 camera-trap monitoring",
+    "price": 4500,
+    "stock": 8,
+    "badge": "Endangered",
+    "unit": "/ month"
+   },
+   {
+    "id": "a2",
+    "name": "Tilla the markhor",
+    "meta": "Chitral Gol \u00b7 horn-poaching patrols",
+    "price": 3500,
+    "stock": 10,
+    "badge": "Near threatened",
+    "unit": "/ month"
+   },
+   {
+    "id": "a3",
+    "name": "Bhulan the Indus dolphin",
+    "meta": "Indus River, Sindh \u00b7 river clean-up and rescue",
+    "price": 3000,
+    "stock": 12,
+    "badge": "Endangered",
+    "unit": "/ month"
+   },
+   {
+    "id": "a4",
+    "name": "Baloo the brown bear",
+    "meta": "Deosai Plains \u00b7 winter den tracking",
+    "price": 4000,
+    "stock": 10,
+    "badge": "At risk",
+    "unit": "/ month"
+   },
+   {
+    "id": "a5",
+    "name": "Houbara the bustard",
+    "meta": "Cholistan Desert \u00b7 nest protection",
+    "price": 2500,
+    "stock": 15,
+    "badge": "Vulnerable",
+    "unit": "/ month"
+   },
+   {
+    "id": "a6",
+    "name": "Kasturi the musk deer",
+    "meta": "Neelum Valley \u00b7 anti-poaching teams",
+    "price": 3200,
+    "stock": 7,
+    "badge": "Endangered",
+    "unit": "/ month"
+   }
+  ]
+ }
+}

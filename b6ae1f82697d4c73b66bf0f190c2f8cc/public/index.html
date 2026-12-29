@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian Justice - Law that weighs both sides</title>
+<meta name="description" content="A boutique law firm for families, property owners and growing businesses. Book a private consultation and speak to an advocate this week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="left">
+<canvas id="fx"></canvas>
+<header class="nav"><a class="brand" href="#top">Meridian Justice</a><nav><a href="#feat">Why us</a><a href="#list">Practice</a><a href="#book">Book</a></nav></header>
+<main id="top">
+<section class="hero">
+  <h1 id="h1">Law that weighs both sides</h1>
+  <p class="sub">A boutique law firm for families, property owners and growing businesses. Book a private consultation and speak to an advocate this week.</p>
+  <div class="cta"><a class="btn" href="#book">Book a consultation</a><a class="ghost" href="#list">Practice areas</a></div>
+</section>
+<section id="feat" class="feat"><div class="rv"><h3>Private by default</h3><p>Your enquiry is stored only on this firm's server and shown to the admin alone.</p></div><div class="rv"><h3>Clear fees</h3><p>Each consultation shows its fee and length before you book.</p></div><div class="rv"><h3>Plain language</h3><p>We explain your options in words you can repeat to your family.</p></div></section>
+<section id="list" class="list">
+  <h2>Practice areas</h2>
+  <input id="q" type="search" placeholder="Search, e.g. bail or property" aria-label="Search, e.g. bail or property">
+  <div id="cards" class="cards"></div>
+</section>
+<section id="book" class="book">
+  <h2>Request a consultation</h2>
+  <p class="intro">Share only what you are comfortable with. An advocate will confirm a time by email.</p>
+  
+  <form id="f" autocomplete="on">
+    <label>Your name<input name="name" type="text" required autocomplete="name" maxlength="80"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>Practice area<select name="item" id="item" required></select></label>
+    <label>Preferred date<input name="date" type="date" required ></label>
+    <label>Briefly describe your matter<textarea name="notes" maxlength="400"></textarea></label>
+    <button class="btn" type="submit">Send request</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><span>&copy; Meridian Justice (demo website)</span><span><b id="cnt">0</b> requests received</span><a href="admin.html">Admin</a></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="site.js"></script>
+<script src="app.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

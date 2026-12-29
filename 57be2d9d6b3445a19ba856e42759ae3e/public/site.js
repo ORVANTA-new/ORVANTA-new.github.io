@@ -1,0 +1,1 @@
+window.SITE={"col": "products", "type": "order", "action": "Add", "cur": "Rs", "left": "in stock", "thanks": "Order placed. We will call to confirm.", "cart": true, "itemRequired": false};

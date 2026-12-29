@@ -1,0 +1,79 @@
+{
+ "site": "Luma Goods",
+ "collections": {
+  "products": [
+   {
+    "id": "p1",
+    "name": "Stoneware mug",
+    "meta": "Hand-glazed, holds 350 ml",
+    "price": 1450,
+    "stock": 40,
+    "badge": "Kitchen",
+    "unit": ""
+   },
+   {
+    "id": "p2",
+    "name": "Linen throw",
+    "meta": "Washed linen, oat colour",
+    "price": 5200,
+    "stock": 14,
+    "badge": "Home",
+    "unit": ""
+   },
+   {
+    "id": "p3",
+    "name": "Arc desk lamp",
+    "meta": "Warm light, dimmable",
+    "price": 7800,
+    "stock": 9,
+    "badge": "Light",
+    "unit": ""
+   },
+   {
+    "id": "p4",
+    "name": "Pocket speaker",
+    "meta": "Ten hour battery, splash proof",
+    "price": 9900,
+    "stock": 12,
+    "badge": "Audio",
+    "unit": ""
+   },
+   {
+    "id": "p5",
+    "name": "Leather notebook",
+    "meta": "Stitched spine, 160 pages",
+    "price": 2400,
+    "stock": 30,
+    "badge": "Paper",
+    "unit": ""
+   },
+   {
+    "id": "p6",
+    "name": "Soy candle",
+    "meta": "Cedar and fig, 40 hour burn",
+    "price": 1800,
+    "stock": 25,
+    "badge": "Scent",
+    "unit": ""
+   },
+   {
+    "id": "p7",
+    "name": "Canvas tote",
+    "meta": "Thick cotton, inner pocket",
+    "price": 1250,
+    "stock": 50,
+    "badge": "Carry",
+    "unit": ""
+   },
+   {
+    "id": "p8",
+    "name": "Steel bottle",
+    "meta": "Keeps drinks cold for a day",
+    "price": 2100,
+    "stock": 33,
+    "badge": "Carry",
+    "unit": ""
+   }
+  ]
+ }
+}

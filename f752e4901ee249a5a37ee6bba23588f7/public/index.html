@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wildbound - Protect the wild, one animal at a time</title>
+<meta name="description" content="A conservation trust for the mountains, rivers and deserts of Pakistan. Sponsor an animal and fund the rangers who watch over it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="center">
+<canvas id="fx"></canvas>
+<header class="nav"><a class="brand" href="#top">Wildbound</a><nav><a href="#feat">Why us</a><a href="#list">Animals</a><a href="#book">Book</a></nav></header>
+<main id="top">
+<section class="hero">
+  <h1 id="h1">Protect the wild, one animal at a time</h1>
+  <p class="sub">A conservation trust for the mountains, rivers and deserts of Pakistan. Sponsor an animal and fund the rangers who watch over it.</p>
+  <div class="cta"><a class="btn" href="#book">Sponsor an animal</a><a class="ghost" href="#list">Meet the animals</a></div>
+</section>
+<section id="feat" class="feat"><div class="rv"><h3>Rangers on the ground</h3><p>Your monthly gift pays for patrols, camera traps and medical care.</p></div><div class="rv"><h3>Local communities first</h3><p>Villagers earn from guiding and habitat work, so wildlife is worth more alive.</p></div><div class="rv"><h3>See where it goes</h3><p>Each sponsorship is logged, and the admin page shows every supporter.</p></div></section>
+<section id="list" class="list">
+  <h2>Animals you can sponsor</h2>
+  <input id="q" type="search" placeholder="Search an animal or place" aria-label="Search an animal or place">
+  <div id="cards" class="cards"></div>
+</section>
+<section id="book" class="book">
+  <h2>Start a sponsorship</h2>
+  <p class="intro">Pick an animal and the number of months. You will get a welcome note by email.</p>
+  
+  <form id="f" autocomplete="on">
+    <label>Your name<input name="name" type="text" required autocomplete="name" maxlength="80"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>Animal<select name="item" id="item" required></select></label>
+    <label>Months<input name="qty" type="number" required min="1" max="9" value="1"></label>
+    <label>A message for the rangers (optional)<textarea name="notes" maxlength="400"></textarea></label>
+    <button class="btn" type="submit">Sponsor now</button>
+    <p id="msg" role="status"></p>
+  </form>
+</section>
+</main>
+<footer><span>&copy; Wildbound (demo website)</span><span><b id="cnt">0</b> requests received</span><a href="admin.html">Admin</a></footer>
+<script src="site.js"></script>
+<script src="app.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

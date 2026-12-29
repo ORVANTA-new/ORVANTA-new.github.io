@@ -1,0 +1,1 @@
+window.SITE={"col": "flights", "type": "booking", "action": "Book", "cur": "Rs", "left": "seats left", "thanks": "Your seats are held.", "cart": false, "itemRequired": true};

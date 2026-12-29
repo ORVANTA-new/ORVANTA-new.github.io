@@ -1,0 +1,61 @@
+{
+ "site": "Skyline Air",
+ "collections": {
+  "flights": [
+   {
+    "id": "f1",
+    "name": "Peshawar to Dubai",
+    "meta": "Daily 06:40 \u00b7 3h 10m \u00b7 non-stop \u00b7 30 kg bag",
+    "price": 38500,
+    "stock": 24,
+    "badge": "Economy",
+    "unit": ""
+   },
+   {
+    "id": "f2",
+    "name": "Lahore to Istanbul",
+    "meta": "Mon Wed Fri 02:15 \u00b7 6h 05m \u00b7 meals included",
+    "price": 112000,
+    "stock": 18,
+    "badge": "Economy",
+    "unit": ""
+   },
+   {
+    "id": "f3",
+    "name": "Karachi to London",
+    "meta": "Daily 03:30 \u00b7 9h 20m \u00b7 lie-flat seats",
+    "price": 365000,
+    "stock": 6,
+    "badge": "Business",
+    "unit": ""
+   },
+   {
+    "id": "f4",
+    "name": "Islamabad to Doha",
+    "meta": "Daily 09:10 \u00b7 4h 00m \u00b7 non-stop",
+    "price": 52000,
+    "stock": 30,
+    "badge": "Economy",
+    "unit": ""
+   },
+   {
+    "id": "f5",
+    "name": "Peshawar to Jeddah",
+    "meta": "Tue Thu Sun 11:45 \u00b7 5h 15m \u00b7 Umrah friendly",
+    "price": 61000,
+    "stock": 40,
+    "badge": "Economy",
+    "unit": ""
+   },
+   {
+    "id": "f6",
+    "name": "Lahore to Kuala Lumpur",
+    "meta": "Wed Sat 23:50 \u00b7 7h 40m \u00b7 extra legroom",
+    "price": 98000,
+    "stock": 9,
+    "badge": "Premium",
+    "unit": ""
+   }
+  ]
+ }
+}
